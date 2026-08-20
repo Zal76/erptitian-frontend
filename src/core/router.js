@@ -21,14 +21,6 @@ const routes = [
 const router = createRouter({ history: createWebHistory(), routes })
 
 router.beforeEach((to) => {
-  const auth = useAuthStore()
-
-  if (to.meta.requiresAuth && !auth.isAuthenticated) return { name: 'login' }
-  if (to.name === 'login' && auth.isAuthenticated) return { path: '/' }
-
-  for (const p of to.matched.map((r) => r.meta.privilege).filter(Boolean)) {
-    if (!auth.hasPrivilege(p)) return { path: '/' }
-  }
   return true
 })
 
